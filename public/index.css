@@ -1,0 +1,184 @@
+body {
+    color: #fff;
+    background-image: url("./assets/bg-desktop.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+body.dark-mode {
+    background-image: url("./assets/bg-desktop-light.jpg");
+    color: #000;
+}
+
+/* Container geral */
+#container {
+    width: 50vw;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Botão modo noturno */
+/* Botão de alternância */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+    margin: 20px 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 34px;
+}
+
+.slider::before {
+    position: absolute;
+    content: "🌙"; /* Lua inicialmente */
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* Quando marcado */
+input:checked + .slider {
+    background-color: #2196f3;
+}
+
+input:checked + .slider::before {
+    transform: translateX(26px);
+    content: "☀️"; /* Sol quando modo claro */
+}
+
+/* Profile */
+#profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#profile img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: solid 3px #000;
+}
+
+#profile p {
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+/* Botões */
+body.dark-mode .content {
+     width: 100%;
+     padding: 15px;
+     background-color: #ffffff36;
+     border: 1px solid #000000;
+     border-radius: 10px;
+     margin-top: 20px;
+     cursor: pointer;
+}
+.content {
+    width: 100%;
+    padding: 15px;
+    background-color: #ffffff36;
+    border: 1px solid white;
+    border-radius: 10px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.content:hover {
+    background-color: #ffffff66;
+    transition: background-color 0.3s ease;
+}
+
+.content a {
+    text-decoration: none;
+    color: inherit; /* Herdar a cor do pai */
+    font-weight: bold;
+}
+
+.content a:hover {
+    text-decoration: underline;
+}
+
+/* Redes sociais */
+#social-media {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 30px;
+}
+
+#social-media div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#social-media img {
+    width: 30px;
+    cursor: pointer;
+    filter: invert(1) brightness(2);
+    transition: transform 0.3s;
+}
+
+body.dark-mode #social-media img {
+    filter: invert(0);
+}
+
+#social-media img:hover {
+    transform: scale(1.1);
+}
+
+#social-media a {
+    font-size: 12px;
+    color: inherit;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+#social-media a:hover {
+    text-decoration: underline;
+}
+
+/* Rodapé */
+#footer-box {
+    margin-top: 20px;
+    font-size: 14px;
+}
